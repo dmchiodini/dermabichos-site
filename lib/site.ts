@@ -29,6 +29,11 @@ export const site = {
     estado: 'SP',
     pais: 'BR',
   },
+  /** Horário de funcionamento. Domingo fechado. */
+  horario: [
+    { dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], rotulo: 'Segunda a sexta', abre: '09:00', fecha: '18:00' },
+    { dias: ['Saturday'], rotulo: 'Sábado', abre: '09:00', fecha: '15:00' },
+  ],
   instagram: 'https://www.instagram.com/dermabichos',
   facebook: 'https://www.facebook.com/dermabichos/',
   veterinaria: {

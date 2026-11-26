@@ -25,6 +25,12 @@ export function dadosEstruturados() {
         address: { ...endereco, addressLocality: `${site.endereco.bairro}, ${site.endereco.cidade}` },
         hasMap: 'https://www.google.com/maps?q=Rua+Nova+Cidade,+365,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo',
         areaServed: { '@type': 'City', name: 'São Paulo' },
+        openingHoursSpecification: site.horario.map((h) => ({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: h.dias.map((d) => `https://schema.org/${d}`),
+          opens: h.abre,
+          closes: h.fecha,
+        })),
         sameAs: [site.instagram, site.facebook],
         contactPoint: [
           { '@type': 'ContactPoint', telephone: site.telefone, contactType: 'customer service', availableLanguage: 'pt-BR' },

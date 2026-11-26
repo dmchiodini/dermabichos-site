@@ -2016,7 +2016,7 @@ footer {
   background: var(--rosa-claro);
   color: var(--grafite-2);
   padding: 64px 0 36px;
-  font-size: .95rem
+  font-size: .85rem
 }
 
 .rodape {
@@ -2037,7 +2037,7 @@ footer {
 
 .rodape h4 {
   color: var(--grafite);
-  font-size: 1rem;
+  font-size: .9rem;
   margin-bottom: 12px
 }
 
@@ -2086,11 +2086,23 @@ footer {
   margin-top: 44px;
   padding-top: 24px;
   border-top: 1px solid rgba(170, 93, 139, .2);
-  font-size: .88rem;
+  font-size: .78rem;
   display: flex;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap
+}
+
+/* desktop: botão flutuante para acima da linha do rodapé (--sobe é calculado no JS) */
+@media (min-width:901px) {
+  .wa-flutuante {
+    translate: 0 calc(var(--sobe, 0px) * -1)
+  }
+}
+
+.credito b {
+  color: var(--grafite);
+  font-weight: 700
 }
 
 @media (max-width:760px) {

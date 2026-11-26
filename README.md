@@ -34,7 +34,7 @@ amplia a pele do cão no hero, e o visitante alterna entre os dois exames da cl�
 ## SEO e descoberta
 
 - Título e descrição com palavras-chave locais, Open Graph e Twitter Card, e imagem de compartilhamento gerada em `app/opengraph-image.tsx`.
-- Dados estruturados schema.org (`VeterinaryCare` e a médica veterinária responsável) com endereço, telefones e catálogo de serviços.
+- Dados estruturados schema.org (`VeterinaryCare` e a médica veterinária responsável) com endereço, telefones, horário de funcionamento e catálogo de serviços.
 - `sitemap.xml` e `robots.txt` gerados pelo próprio Next.js, liberando também os robôs de IA (GPTBot, ClaudeBot, PerplexityBot e outros).
 - `/llms.txt` com um resumo da clínica, dos serviços e do contato para assistentes de IA.
 

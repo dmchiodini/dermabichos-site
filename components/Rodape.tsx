@@ -34,7 +34,7 @@ export default function Rodape() {
           </div>
         </div>
         <div className="copy"><span>© Dermabichos. Todos os direitos reservados.</span><span>Rua Nova Cidade, 365, Vila
-            Olímpia, São Paulo, SP</span></div>
+            Olímpia, São Paulo, SP</span><span className="credito">Desenvolvido por <b>DMCWeb</b></span></div>
       </div>
     </footer>
   );
