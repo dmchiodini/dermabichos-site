@@ -54,8 +54,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={urbanist.variable} suppressHydrationWarning>
       <head>
-        {/* Marca que o JavaScript está ativo, para as animações de entrada */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Marca que o JavaScript está ativo, para as animações de entrada.
+            Se as interações não carregarem em 4s, remove a marca para o conteúdo não ficar invisível. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__interacoes)document.documentElement.classList.remove('js')},4000)",
+          }}
+        />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IAs" />
         <script
           type="application/ld+json"

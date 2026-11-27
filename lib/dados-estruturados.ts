@@ -2,28 +2,30 @@ import { site } from './site';
 
 /** Dados estruturados (schema.org) lidos pelo Google e por buscadores de IA. */
 export function dadosEstruturados() {
-  const endereco = {
-    '@type': 'PostalAddress',
-    streetAddress: site.endereco.rua,
-    addressLocality: site.endereco.cidade,
-    addressRegion: site.endereco.estado,
-    addressCountry: site.endereco.pais,
-  };
+  const clinica = { '@id': `${site.url}/#clinica` };
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': ['VeterinaryCare', 'LocalBusiness'],
-        '@id': `${site.url}/#clinica`,
+        '@id': clinica['@id'],
         name: site.nome,
         description: site.descricao,
-        url: site.url,
+        url: `${site.url}/`,
         logo: site.logo,
-        image: site.logo,
+        image: [site.foto, site.logo],
         telephone: site.telefone,
         email: site.email,
-        address: { ...endereco, addressLocality: `${site.endereco.bairro}, ${site.endereco.cidade}` },
-        hasMap: 'https://www.google.com/maps?q=Rua+Nova+Cidade,+365,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: `${site.endereco.rua}, ${site.endereco.bairro}`,
+          addressLocality: site.endereco.cidade,
+          addressRegion: site.endereco.estado,
+          postalCode: site.endereco.cep,
+          addressCountry: site.endereco.pais,
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude },
+        hasMap: site.mapa,
         areaServed: { '@type': 'City', name: 'São Paulo' },
         openingHoursSpecification: site.horario.map((h) => ({
           '@type': 'OpeningHoursSpecification',
@@ -40,7 +42,16 @@ export function dadosEstruturados() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Serviços',
-          itemListElement: site.servicos.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s } })),
+          itemListElement: site.servicos.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: s.nome,
+              description: s.descricao,
+              provider: clinica,
+              areaServed: { '@type': 'City', name: 'São Paulo' },
+            },
+          })),
         },
       },
       {
@@ -49,16 +60,19 @@ export function dadosEstruturados() {
         name: site.veterinaria.nome,
         jobTitle: 'Médica veterinária dermatologista',
         identifier: site.veterinaria.registro,
-        alumniOf: ['Universidade de Santo Amaro (UNISA)', 'FMVZ-USP'],
-        worksFor: { '@id': `${site.url}/#clinica` },
+        alumniOf: [
+          { '@type': 'CollegeOrUniversity', name: 'Universidade de Santo Amaro (UNISA)' },
+          { '@type': 'CollegeOrUniversity', name: 'Faculdade de Medicina Veterinária e Zootecnia da USP (FMVZ-USP)' },
+        ],
+        worksFor: clinica,
       },
       {
         '@type': 'WebSite',
         '@id': `${site.url}/#site`,
-        url: site.url,
+        url: `${site.url}/`,
         name: site.nome,
         inLanguage: 'pt-BR',
-        publisher: { '@id': `${site.url}/#clinica` },
+        publisher: clinica,
       },
     ],
   };

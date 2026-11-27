@@ -57,6 +57,15 @@ export default function Icones() {
           <path d="M29 29l12 12" />
         </g>
       </symbol>
+      <symbol id="i-pausa" viewBox="0 0 24 24">
+        <g fill="currentColor">
+          <rect x="6" y="5" width="4" height="14" rx="1.2" />
+          <rect x="14" y="5" width="4" height="14" rx="1.2" />
+        </g>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.5.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4A1 1 0 0 0 8 5.6z" />
+      </symbol>
       <symbol id="i-seta" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
           d="M9 5l7 7-7 7" />

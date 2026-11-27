@@ -1,3 +1,23 @@
+import Image from 'next/image';
+import { site } from '@/lib/site';
+import recepcao from '@/public/img/recepcao.webp';
+import consultorio from '@/public/img/consultorio.webp';
+import caoEGato from '@/public/img/cao-e-gato.webp';
+import salaDeEspera from '@/public/img/sala-de-espera.webp';
+import salaBanhoTosa from '@/public/img/sala-banho-tosa.webp';
+import creche from '@/public/img/creche.webp';
+import areaDeDescanso from '@/public/img/area-de-descanso.webp';
+import petShop from '@/public/img/pet-shop.webp';
+
+const slides = [
+  { src: salaDeEspera, alt: 'Sala de espera com sofás e recepção', legenda: 'Sala de espera' },
+  { src: consultorio, alt: 'Consultório com mesa de atendimento', legenda: 'Consultório' },
+  { src: salaBanhoTosa, alt: 'Sala de banho e tosa', legenda: 'Banho e tosa' },
+  { src: creche, alt: 'Espaço da creche com grama e brinquedos', legenda: 'Creche dos Baixinhos' },
+  { src: areaDeDescanso, alt: 'Baias de descanso iluminadas', legenda: 'Área de descanso' },
+  { src: petShop, alt: 'Pet shop com vitrine de produtos', legenda: 'Pet shop e farmácia' },
+];
+
 export default function Sobre() {
   // SOBRE A CLÍNICA
   return (
@@ -14,15 +34,12 @@ export default function Sobre() {
               equipe é apaixonada por animais e trata cada um com carinho, dedicação e cuidado.</p>
           </div>
           <div className="colagem">
-            <figure className="a rv-img"><img data-par-img loading="lazy"
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-12.06.37.jpeg"
-                alt="Recepção da Dermabichos com parede verde e logotipo" /></figure>
-            <figure className="b rv-img"><img data-par-img loading="lazy"
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.27.45-scaled.jpeg"
-                alt="Consultório da clínica" /></figure>
-            <figure className="c rv-img"><img loading="lazy"
-                src="https://dermabichos.com.br/wp-content/uploads/2022/05/banner-home-fundo-5.jpg"
-                alt="Cão e gato juntos" /></figure>
+            <figure className="a rv-img"><Image data-par-img src={recepcao}
+                alt="Recepção da Dermabichos com parede verde e logotipo" sizes="(max-width: 900px) 55vw, 320px" /></figure>
+            <figure className="b rv-img"><Image data-par-img src={consultorio}
+                alt="Consultório da clínica" sizes="(max-width: 900px) 45vw, 270px" /></figure>
+            <figure className="c rv-img"><Image src={caoEGato}
+                alt="Cão e gato juntos" sizes="(max-width: 900px) 45vw, 270px" /></figure>
           </div>
         </div>
       </div>
@@ -37,54 +54,37 @@ export default function Sobre() {
         <div className="carrossel rv d1" id="carrossel" tabIndex={0} role="region" aria-roledescription="carrossel"
           aria-label="Fotos do ambiente da clínica. Use as setas do teclado para navegar.">
           <div className="trilho" id="trilho">
-            <figure className="slide"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.27.46-2-scaled.jpeg"
-                alt="Sala de espera com sofás e recepção" />
-              <figcaption><b>Sala de espera</b></figcaption>
-            </figure>
-            <figure className="slide"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.27.45-scaled.jpeg"
-                alt="Consultório com mesa de atendimento" />
-              <figcaption><b>Consultório</b></figcaption>
-            </figure>
-            <figure className="slide"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-11.58.56-1.jpeg"
-                alt="Sala de banho e tosa" />
-              <figcaption><b>Banho e tosa</b></figcaption>
-            </figure>
-            <figure className="slide"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.27.47-scaled.jpeg"
-                alt="Espaço da creche com grama e brinquedos" />
-              <figcaption><b>Creche dos Baixinhos</b></figcaption>
-            </figure>
-            <figure className="slide"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.27.46-1-scaled.jpeg"
-                alt="Baias de descanso iluminadas" />
-              <figcaption><b>Área de descanso</b></figcaption>
-            </figure>
-            <figure className="slide"><img src="https://dermabichos.com.br/wp-content/uploads/2021/01/banho-tosa.jpg"
-                alt="Pet shop com vitrine de produtos" />
-              <figcaption><b>Pet shop e farmácia</b></figcaption>
-            </figure>
+            {slides.map((s) => (
+              <figure className="slide" key={s.legenda}>
+                {/* eager: slides fora da área visível do carrossel não seriam carregados pelo lazy loading */}
+                <Image src={s.src} alt={s.alt} loading="eager" fetchPriority="low"
+                  sizes="(max-width: 900px) 80vw, (max-width: 1187px) 64vw, 760px" />
+                <figcaption><b>{s.legenda}</b></figcaption>
+              </figure>
+            ))}
           </div>
         </div>
         <div className="wrap carr-base">
+          <button type="button" className="carr-pausa" id="carrPausa" aria-pressed="false"
+            aria-label="Pausar a troca automática de fotos">
+            <svg aria-hidden="true"><use href="#i-pausa" /></svg>
+          </button>
           <span className="carr-num" id="carrNum" aria-live="polite">01 / 06</span>
           <div className="segs" id="segs"></div>
           <div className="galeria-ctrl">
-            <button type="button" id="galAnt" aria-label="Foto anterior"><svg style={{ transform: 'scaleX(-1)' }}>
+            <button type="button" id="galAnt" aria-label="Foto anterior"><svg aria-hidden="true" style={{ transform: 'scaleX(-1)' }}>
                 <use href="#i-seta" />
               </svg></button>
-            <button type="button" id="galProx" aria-label="Próxima foto"><svg>
+            <button type="button" id="galProx" aria-label="Próxima foto"><svg aria-hidden="true">
                 <use href="#i-seta" />
               </svg></button>
           </div>
         </div>
         <div className="wrap" style={{ marginTop: '22px' }}>
-          <a className="link-ig rv" href="https://www.instagram.com/dermabichos" target="_blank" rel="noopener"
-            data-ig="ambiente"><svg>
+          <a className="link-ig rv" href={site.instagram} target="_blank" rel="noopener"
+            data-ig="ambiente"><svg aria-hidden="true">
               <use href="#i-ig" />
-            </svg>Mais do nosso dia a dia em @dermabichos</a>
+            </svg>Mais do nosso dia a dia em {site.instagramUsuario}</a>
         </div>
       </div>
     </section>

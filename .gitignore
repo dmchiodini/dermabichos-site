@@ -8,3 +8,6 @@ next-env.d.ts
 .vercel
 
 instrucoes.md
+
+# Skills do Claude Code (uso local)
+.claude/skills/

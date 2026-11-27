@@ -10,6 +10,7 @@ export default function Interacoes() {
   useEffect(() => {
     if (iniciado) return;
     iniciado = true;
+    (window as Window & { __interacoes?: boolean }).__interacoes = true;
     iniciarInteracoes();
   }, []);
   return null;

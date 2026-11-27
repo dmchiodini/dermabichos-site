@@ -14,7 +14,7 @@ export function GET() {
 
 ## Contato
 
-- Endereço: ${e.rua}, ${e.bairro}, ${e.cidade} - ${e.estado}
+- Endereço: ${e.rua}, ${e.bairro}, ${e.cidade} - ${e.estado}, CEP ${e.cep}
 - Horário: ${site.horario.map((h) => `${h.rotulo.toLowerCase()}, das ${h.abre} às ${h.fecha}`).join('; ')}. Fechado aos domingos.
 - Telefone: ${site.telefone}
 - WhatsApp: ${site.whatsapp} (${site.whatsappLink})

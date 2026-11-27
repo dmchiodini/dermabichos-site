@@ -1,3 +1,13 @@
+import Image from 'next/image';
+import { site, whatsappServicos } from '@/lib/site';
+import fotoDerma from '@/public/img/dermatologia-videotoscopia.webp';
+import fotoBanho from '@/public/img/banho-spitz.webp';
+import fotoClinica from '@/public/img/clinica-geral-vacina.webp';
+import fotoPetshop from '@/public/img/pet-shop-shih-tzu.webp';
+import fotoCreche from '@/public/img/creche.webp';
+
+const tamanhoFoto = '(max-width: 900px) 100vw, 560px';
+
 export default function Servicos() {
   // SERVIÇOS
   return (
@@ -13,30 +23,28 @@ export default function Servicos() {
         <div className="abas-linha">
           <div className="abas-nav rv d2">
           <button type="button" className="abas-seta ant" id="abasAnt" aria-label="Ver serviços anteriores"
-            tabIndex={-1}><svg style={{ transform: 'scaleX(-1)' }}>
+            tabIndex={-1}><svg aria-hidden="true" style={{ transform: 'scaleX(-1)' }}>
               <use href="#i-seta" />
             </svg></button>
           <div className="abas" role="tablist" aria-label="Serviços" id="abas">
             <span className="ind" aria-hidden="true"></span>
-            <button role="tab" id="t-derma" aria-controls="p-derma" aria-selected="true">Dermatologia</button>
-            <button role="tab" id="t-banho" aria-controls="p-banho" aria-selected="false" tabIndex={-1}>Banho e
+            <button type="button" role="tab" id="t-derma" aria-controls="p-derma" aria-selected="true">Dermatologia</button>
+            <button type="button" role="tab" id="t-banho" aria-controls="p-banho" aria-selected="false" tabIndex={-1}>Banho e
               tosa</button>
-            <button role="tab" id="t-clinica" aria-controls="p-clinica" aria-selected="false" tabIndex={-1}>Clínica
+            <button type="button" role="tab" id="t-clinica" aria-controls="p-clinica" aria-selected="false" tabIndex={-1}>Clínica
               geral</button>
-            <button role="tab" id="t-petshop" aria-controls="p-petshop" aria-selected="false" tabIndex={-1}>Pet shop e
+            <button type="button" role="tab" id="t-petshop" aria-controls="p-petshop" aria-selected="false" tabIndex={-1}>Pet shop e
               farmácia</button>
-            <button role="tab" id="t-daycare" aria-controls="p-daycare" aria-selected="false" tabIndex={-1}>Day
+            <button type="button" role="tab" id="t-daycare" aria-controls="p-daycare" aria-selected="false" tabIndex={-1}>Day
               care</button>
           </div>
           <button type="button" className="abas-seta prox" id="abasProx" aria-label="Ver mais serviços"
-            tabIndex={-1}><svg>
+            tabIndex={-1}><svg aria-hidden="true">
               <use href="#i-seta" />
             </svg></button>
           </div>
           <div className="serv-contato rv d3">
-            <a className="btn btn-primario"
-              href="https://api.whatsapp.com/send?phone=5511951284166&text=Ol%C3%A1%2C%20Dermabichos!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os."
-              target="_blank" rel="noopener"><svg>
+            <a className="btn btn-primario" href={whatsappServicos} target="_blank" rel="noopener"><svg aria-hidden="true">
                 <use href="#i-wa" />
               </svg>Entrar em contato</a>
           </div>
@@ -44,8 +52,7 @@ export default function Servicos() {
 
         <div className="rv d3">
           <div className="painel ativo" role="tabpanel" id="p-derma" aria-labelledby="t-derma">
-            <div className="foto"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2022/05/imagem-dermatologia-06-1024x807.jpg"
+            <div className="foto"><Image src={fotoDerma} sizes={tamanhoFoto}
                 alt="Exame de videotoscopia em um spitz, com a imagem ampliada no notebook" /></div>
             <div className="corpo">
               <h3>Dermatologia veterinária</h3>
@@ -65,8 +72,7 @@ export default function Servicos() {
           </div>
 
           <div className="painel" role="tabpanel" id="p-banho" aria-labelledby="t-banho" hidden>
-            <div className="foto"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.35.28-768x1024.jpeg"
+            <div className="foto"><Image src={fotoBanho} sizes={tamanhoFoto}
                 alt="Spitz com gravatinha depois do banho" /></div>
             <div className="corpo">
               <h3>Banho e tosa</h3>
@@ -84,8 +90,8 @@ export default function Servicos() {
                 <li>Equipe qualificada que ama o que faz</li>
               </ul>
               <div className="painel-acoes">
-                <a className="link-ig" href="https://www.instagram.com/dermabichos" target="_blank" rel="noopener"
-                  data-ig="banho"><svg>
+                <a className="link-ig" href={site.instagram} target="_blank" rel="noopener"
+                  data-ig="banho"><svg aria-hidden="true">
                     <use href="#i-ig" />
                   </svg>Ver resultados no Instagram</a>
               </div>
@@ -93,8 +99,7 @@ export default function Servicos() {
           </div>
 
           <div className="painel" role="tabpanel" id="p-clinica" aria-labelledby="t-clinica" hidden>
-            <div className="foto"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.38.43-1024x1024.jpeg"
+            <div className="foto"><Image src={fotoClinica} sizes={tamanhoFoto}
                 alt="Carteira de vacinação sendo preenchida ao lado de um cão" /></div>
             <div className="corpo">
               <h3>Clínica geral</h3>
@@ -110,8 +115,7 @@ export default function Servicos() {
           </div>
 
           <div className="painel" role="tabpanel" id="p-petshop" aria-labelledby="t-petshop" hidden>
-            <div className="foto"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.33.14-768x1024.jpeg"
+            <div className="foto"><Image src={fotoPetshop} sizes={tamanhoFoto}
                 alt="Shih tzu ao lado de produtos de banho" /></div>
             <div className="corpo">
               <h3>Pet shop e farmácia</h3>
@@ -126,8 +130,7 @@ export default function Servicos() {
           </div>
 
           <div className="painel" role="tabpanel" id="p-daycare" aria-labelledby="t-daycare" hidden>
-            <div className="foto"><img
-                src="https://dermabichos.com.br/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-17-at-10.27.47-scaled.jpeg"
+            <div className="foto"><Image src={fotoCreche} sizes={tamanhoFoto}
                 alt="Espaço da Creche dos Baixinhos com grama sintética e brinquedos" /></div>
             <div className="corpo">
               <h3>Creche dos Baixinhos</h3>
@@ -143,9 +146,7 @@ export default function Servicos() {
         </div>
 
         <div className="serv-contato-final">
-          <a className="btn btn-primario"
-            href="https://api.whatsapp.com/send?phone=5511951284166&text=Ol%C3%A1%2C%20Dermabichos!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os."
-            target="_blank" rel="noopener"><svg>
+          <a className="btn btn-primario" href={whatsappServicos} target="_blank" rel="noopener"><svg aria-hidden="true">
               <use href="#i-wa" />
             </svg>Entrar em contato</a>
         </div>

@@ -12,9 +12,10 @@ import Interacoes from '@/components/Interacoes';
 export default function Home() {
   return (
     <>
+      <a className="pular" href="#topo">Pular para o conteúdo</a>
       <Icones />
       <Cabecalho />
-      <main id="topo">
+      <main id="topo" tabIndex={-1}>
         <Hero />
         <Sobre />
         <DraTamires />
